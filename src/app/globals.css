@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+--bg: #0f1724;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+html, body, #__next {
+height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+/* Gentle folk-inspired pattern helper (very subtle) */
+.folk-pattern {
+background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.02) 1px, transparent 1px),
+radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02) 1px, transparent 1px);
+background-size: 140px 140px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* small helper for soft card */
+.card {
+@apply bg-white/5 dark:bg-white/4 rounded-2xl p-6 shadow-md;
+}
+
+
+/* accent embroidery lines */
+.ornament-line {
+stroke: currentColor;
+stroke-width: 1.2px;
+opacity: 0.85;
 }
