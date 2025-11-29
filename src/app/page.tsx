@@ -405,8 +405,7 @@ export default function Portfolio() {
 
   return (
     <div className={darkMode ? 'dark' : ''}>
-      {/* Змінено білий фон на темніший: from-gray-100 to-gray-200 */}
-      <div className="min-h-screen bg-gradient-to-br from-gray-100 via-gray-50 to-blue-100/30 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 text-gray-900 dark:text-gray-100 transition-colors duration-500 overflow-x-hidden">
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-50 to-blue-900/30 dark:from-gray-950 dark:via-gray-900 dark:to-blue-950/20 text-gray-900 dark:text-gray-100 transition-colors duration-500 overflow-x-hidden">
         
         {/* Animated Background Particles */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -804,23 +803,98 @@ export default function Portfolio() {
         </section>
 
         {/* Footer */}
-        <footer className="py-10 text-center text-gray-600 dark:text-gray-500 text-sm">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
-                  <Rocket className="text-white" size={12} />
-                </div>
-                <span>© {new Date().getFullYear()} Oleksandr Tataryn</span>
-              </div>
-              <div className="flex gap-6">
-                <span>Built with React & Tailwind CSS</span>
-                <span>•</span>
-                <span>All Rights Reserved</span>
-              </div>
+        {/* Ukrainian Themed Footer */}
+<footer className="mt-40 relative">
+  {/* Subtle Ukrainian gradient glow */}
+  <div className="absolute inset-0 bg-gradient-to-t from-yellow-400/5 via-transparent to-blue-500/5 pointer-events-none blur-2xl"></div>
+
+  <div className="relative border-t border-white/10 dark:border-white/5 bg-white/20 dark:bg-white/10 backdrop-blur-2xl shadow-xl shadow-black/5 rounded-t-3xl">
+    <div className="max-w-7xl mx-auto px-8 py-16">
+
+      <div className="grid md:grid-cols-3 gap-12">
+
+        {/* Brand */}
+        <div className="space-y-5">
+          <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-500 to-yellow-400 bg-clip-text text-transparent">
+            Oleksandr Tataryn
+          </h2>
+
+          <p className="text-sm text-gray-700 dark:text-gray-300 max-w-sm leading-relaxed">
+            Frontend Developer. Building clean interfaces, refined user journeys, 
+            and modern, performant digital experiences.
+          </p>
+
+          {/* Minimal UA Identity */}
+          <div className="flex items-center gap-2 pt-1">
+            <div className="w-5 h-5 rounded-full overflow-hidden shadow ring-1 ring-gray-300 dark:ring-gray-600">
+              <div className="w-full h-1/2 bg-blue-600"></div>
+              <div className="w-full h-1/2 bg-yellow-400"></div>
             </div>
+            <span className="text-xs text-gray-600 dark:text-gray-400">Ukrainian Developer</span>
           </div>
-        </footer>
+        </div>
+
+        {/* Navigation */}
+        <div>
+          <h4 className="text-sm uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-4 font-semibold">
+            Navigation
+          </h4>
+          <ul className="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
+            <li><a className="hover:text-blue-600 dark:hover:text-blue-400 transition" href="#about">About</a></li>
+            <li><a className="hover:text-blue-600 dark:hover:text-blue-400 transition" href="#skills">Skills</a></li>
+            <li><a className="hover:text-blue-600 dark:hover:text-blue-400 transition" href="#projects">Projects</a></li>
+            <li><a className="hover:text-blue-600 dark:hover:text-blue-400 transition" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        {/* Contacts */}
+        <div>
+          <h4 className="text-sm uppercase tracking-wide text-gray-700 dark:text-gray-300 mb-4 font-semibold">
+            Contacts
+          </h4>
+          <ul className="space-y-3 text-gray-700 dark:text-gray-300 text-sm">
+            <li>
+              <a href="mailto:oleksandr.tataryn.dev@gmail.com" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+                oleksandr.tataryn.dev@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/OleksandrTat" target="_blank" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/oleksandr-t-998ba5360" target="_blank" className="hover:text-blue-600 dark:hover:text-blue-400 transition">
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      {/* Bottom */}
+      <div className="mt-16 pt-8 border-t border-white/10 dark:border-white/5 flex flex-col md:flex-row items-center justify-between gap-6">
+        <p className="text-xs text-gray-600 dark:text-gray-400">
+          © {new Date().getFullYear()} Oleksandr Tataryn. All rights reserved.
+        </p>
+
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-gray-600 dark:text-gray-400">
+            Made in Ukraine
+          </span>
+          <div className="w-6 h-4 rounded-md ring-1 ring-gray-400/40 overflow-hidden">
+            <div className="h-1/2 bg-blue-600"></div>
+            <div className="h-1/2 bg-yellow-400"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
 
       </div>
     </div>
