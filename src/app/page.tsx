@@ -3,10 +3,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Moon, Sun, Mail, Github, Linkedin, Phone, Download, 
-  ArrowRight, ExternalLink, Menu, X, Code2, Palette, 
-  Zap, Users, Sparkles, Rocket, Cpu, Database, Server, 
-  Smartphone, Globe, ChevronRight, Star, Award, Target,
-  Layers, Figma, Code, Terminal, Cloud
+  ArrowRight, ExternalLink, Menu, Palette, 
+  Zap, Sparkles, Rocket, ChevronRight, Star,
+  Layers, Figma, Code
 } from 'lucide-react';
 import { motion, useScroll, useTransform, AnimatePresence, useInView } from 'framer-motion';
 import { useSpring as fmUseSpring } from 'framer-motion';
@@ -425,6 +424,12 @@ export default function Portfolio() {
     );
   };
 
+  const socialLinks = [
+    { icon: Github, url: "https://github.com/OleksandrTat" },
+    { icon: Linkedin, url: "https://www.linkedin.com/in/oleksandr-t" },
+    { icon: Mail, url: "mailto:oleksandr.tataryn.dev@gmail.com" }
+  ];
+  
   return (
     <div className={darkMode ? 'dark text-white' : ''}>
       {/* Background gradient */}
@@ -581,14 +586,23 @@ export default function Portfolio() {
                 icon={ArrowRight}
                 variant="primary"
                 className="min-w-[200px]"
+                onClick={() => {
+                  document.getElementById('contact')?.scrollIntoView({
+                    behavior: 'smooth'
+                  });
+                }}
               >
                 Start Project
               </GlowButton>
+
               
               <GlowButton 
-                icon={Download}
-                variant="outline"
+                icon={Download} 
+                variant="secondary" 
                 className="min-w-[200px]"
+                onClick={() => {
+                  window.open('/CV.pdf', '_blank');
+                }}
               >
                 Download CV
               </GlowButton>
@@ -601,17 +615,18 @@ export default function Portfolio() {
               transition={{ delay: 0.8 }}
               className="flex justify-center gap-4"
             >
-              {[Github, Linkedin, Mail, Figma].map((Icon, i) => (
+              {socialLinks.map(({ icon: Icon, url }, i) => (
                 <motion.a
                   key={i}
-                  whileHover={{ y: -5, scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  href="#"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-blue-500/50 hover:bg-blue-500/10 transition-all duration-300 group"
                 >
                   <Icon className="text-gray-400 group-hover:text-white transition-colors" size={20} />
                 </motion.a>
               ))}
+
             </motion.div>
           </motion.div>
         </div>
@@ -657,8 +672,8 @@ export default function Portfolio() {
                 </h3>
                 <div className="space-y-6">
                   {[
-                    { years: '2024 - 2026', school: 'iFP Hospitalet', degree: 'Web Application Development' },
-                    { years: '2020 - 2023', school: 'IT STEP Academy', degree: 'Fundamental IT Technologies' }
+                    { years: '2024 - 2026', school: 'iFP Hospitalet', degree: 'Degree - Web Application Development' },
+                    { years: '2020 - 2023', school: 'IT STEP Academy', degree: 'Curs - Fundamental IT Technologies' }
                   ].map((edu, i) => (
                     <div key={i} className="flex items-start gap-4">
                       <div className="w-3 h-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mt-2" />
@@ -685,7 +700,7 @@ export default function Portfolio() {
                   Technical Focus
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
-                  {['React Ecosystem', 'TypeScript', 'Next.js', 'Framer Motion', 'Tailwind', 'Three.js'].map((tech, i) => (
+                  {['React Ecosystem', 'TypeScript', 'JavaScript', 'HTML', 'Tailwind', 'GSAP'].map((tech, i) => (
                     <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
                       <ChevronRight size={16} className="text-blue-400" />
                       <span className="text-sm">{tech}</span>
@@ -702,7 +717,7 @@ export default function Portfolio() {
                   {[
                     { language: 'Ukrainian', level: 'Native', width: '100%' },
                     { language: 'Spanish', level: 'Professional', width: '85%' },
-                    { language: 'English', level: 'Fluent', width: '90%' }
+                    { language: 'Crafted with precision in React & Next.js', level: 'Fluent', width: '70%' }
                   ].map((lang, i) => (
                     <div key={i}>
                       <div className="flex justify-between mb-2">
@@ -755,9 +770,9 @@ export default function Portfolio() {
             </h3>
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { title: 'Frontend', techs: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Three.js'] },
-                { title: 'Backend', techs: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'GraphQL', 'Redis'] },
-                { title: 'Tools', techs: ['Git', 'Figma', 'Docker', 'Vercel', 'VS Code', 'Webpack'] }
+                { title: 'Frontend', techs: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Three.js', 'HTML', 'CSS', 'JS', 'GSAP'] },
+                { title: 'Backend', techs: ['Node.js', 'SQL', 'PHP'] },
+                { title: 'Tools', techs: ['Git', 'Figma', 'Vercel', 'VS Code'] }
               ].map((category, i) => (
                 <div key={i}>
                   <h4 className="text-lg font-bold mb-4 text-blue-400">{category.title}</h4>
@@ -790,13 +805,22 @@ export default function Portfolio() {
           <div className="space-y-12">
             {[
               {
-                title: 'Svitlytsia Maystra',
-                description: 'A premium e-commerce platform with cinematic product presentations, real-time inventory management, and immersive 3D product visualization.',
-                technologies: ['Next.js', 'TypeScript', 'Three.js', 'Tailwind', 'Stripe', 'Redis'],
-                featured: true
+              title: 'Svitlytsia Maystra',
+              description: 'A premium e-commerce platform with cinematic product presentations, real-time inventory management, and immersive 3D product visualization.',
+              technologies: ['HTML', 'CSS', 'JS', 'Bootstrap', 'Figma'],
+              featured: true,
+              href: "https://oleksandrtat.github.io/Svitlytsia-Maystra/index_en.html"
               }
             ].map((project, i) => (
-              <ProjectCard key={i} delay={i} {...project} />
+              <a 
+              key={i} 
+              href={project.href} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="block"
+              >
+              <ProjectCard delay={i} {...project} />
+              </a>
             ))}
           </div>
         </div>
@@ -831,7 +855,7 @@ export default function Portfolio() {
               { icon: Mail, title: 'Email', value: 'oleksandr.tataryn.dev@gmail.com', color: 'blue' },
               { icon: Phone, title: 'Phone', value: '+34 691 160 551', color: 'purple' },
               { icon: Github, title: 'GitHub', value: 'github.com/OleksandrTat', color: 'gray' },
-              { icon: Linkedin, title: 'LinkedIn', value: 'linkedin.com/in/oleksandr-t', color: 'blue' }
+              { icon: Linkedin, title: 'LinkedIn', value: 'https://www.linkedin.com/in/oleksandr-t', color: 'blue' }
             ].map((contact, i) => (
               <motion.a
                 key={i}
@@ -839,7 +863,21 @@ export default function Portfolio() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                href={contact.title === 'Email' ? 'mailto:' + contact.value : contact.title === 'Phone' ? 'tel:' + contact.value : '#'}
+                href={
+                  contact.title === 'Email'
+                    ? 'mailto:' + contact.value
+                    : contact.title === 'Phone'
+                      ? 'tel:' + contact.value
+                      : contact.title === 'GitHub'
+                        ? 'https://github.com/OleksandrTat'
+                        : contact.title === 'LinkedIn'
+                          ? 'https://www.linkedin.com/in/oleksandr-t-998ba5360?utm_source=share_via&utm_content=profile&utm_medium=member_android'
+                          : '#'
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                
+                  
                 className="block"
               >
                 <GlassCard className="p-8 text-left group">
@@ -897,21 +935,24 @@ export default function Portfolio() {
             <div className="text-center text-gray-500 text-sm">
               © {new Date().getFullYear()} All rights reserved.
               <br />
-              Crafted with precision in React & Next.js
+              Desde Ucrania, con pasión y dedicación.
             </div>
             
             <div className="flex items-center gap-4">
               <div className="text-sm text-gray-500">Connect:</div>
               <div className="flex gap-3">
-                {[Github, Linkedin, Mail].map((Icon, i) => (
-                  <a
-                    key={i}
-                    href="#"
-                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:border-blue-500/50 transition-colors"
-                  >
-                    <Icon className="text-gray-400" size={16} />
-                  </a>
-                ))}
+              {socialLinks.map(({ icon: Icon, url }, i) => (
+                <a 
+                  key={i} 
+                  href={url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  <Icon size={20} />
+                </a>
+              ))}
+
               </div>
             </div>
           </div>
