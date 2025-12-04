@@ -24,20 +24,11 @@ import {
 import { motion, useScroll, AnimatePresence, useInView } from "framer-motion";
 import { useSpring as fmUseSpring } from "framer-motion";
 
-// NOTE
-// This single-file component implements a robust dark / light theme switch.
-// Strategy:
-// - A single `darkMode` state toggles a `data-theme` attribute on <html>
-// - A small helper `cx(dark, light)` returns the correct utility classes for the current theme
-// - Light-mode color palette is chosen to be soft and accessible (slate text, warm borders, soft card backgrounds)
-// - The rest of the layout, animation and behaviour from your original file is preserved.
 
-// ---------- Helper hooks / utils ----------
 const useThemeAttribute = (darkMode: boolean) => {
   useEffect(() => {
     const attr = darkMode ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", attr);
-    // also keep tailwind 'dark' class for any tailwind dark: utilities
     if (darkMode) document.documentElement.classList.add("dark");
     else document.documentElement.classList.remove("dark");
   }, [darkMode]);
@@ -99,7 +90,6 @@ const CustomCursor: React.FC<{ darkMode: boolean }> = ({ darkMode }) => {
   );
 };
 
-// Floating background elements (subtle differences per theme)
 const FloatingElements: React.FC<{ darkMode: boolean }> = ({ darkMode }) => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -142,7 +132,6 @@ const FloatingElements: React.FC<{ darkMode: boolean }> = ({ darkMode }) => {
   );
 };
 
-// Glassmorphism card component (uses cx to alter visuals per theme)
 const GlassCard: React.FC<{ children?: React.ReactNode; className?: string; hover?: boolean; darkMode?: boolean }> = ({
   children,
   className = "",
@@ -174,7 +163,6 @@ const GlassCard: React.FC<{ children?: React.ReactNode; className?: string; hove
   );
 };
 
-// Glowing button component
 const GlowButton: React.FC<any> = ({
   children,
   icon: Icon,
@@ -217,7 +205,6 @@ export default function Portfolio() {
   const [darkMode, setDarkMode] = useState(true);
   useThemeAttribute(darkMode);
 
-  // small helper to switch class strings based on theme
   const cx = (dark: string, light: string) => (darkMode ? dark : light);
 
   const [activeSection, setActiveSection] = useState("home");
@@ -378,7 +365,6 @@ export default function Portfolio() {
 
   return (
     <div className={cx("dark text-white", "text-slate-900") + " min-h-screen relative"}>
-      {/* lightweight theme CSS overrides live here: */}
       <style>{`
         :root[data-theme="light"] {
           --bg: #ffffff;
