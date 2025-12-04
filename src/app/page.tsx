@@ -683,9 +683,9 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}>
+          {/* <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}>
             <GlowButton icon={Mail} variant="primary" className="w-full max-w-md mx-auto">Send Message</GlowButton>
-          </motion.div>
+          </motion.div> */}
         </div>
       </section>
 
