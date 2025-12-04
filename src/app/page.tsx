@@ -21,6 +21,9 @@ import {
   Layers,
   Code,
 } from "lucide-react";
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import { motion, useScroll, AnimatePresence, useInView } from "framer-motion";
 import { useSpring as fmUseSpring } from "framer-motion";
 
@@ -633,6 +636,13 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
+
+      <div className="hidden">
+        <Button>Inexistente</Button>
+        <Separator />
+        <Card className="p-4">Contenido oculto</Card>
+      </div>
+
 
       {/* Contact */}
       <section id="contact" className="py-32 px-6">
