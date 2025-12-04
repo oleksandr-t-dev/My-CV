@@ -175,11 +175,26 @@ const GlassCard: React.FC<{ children?: React.ReactNode; className?: string; hove
 };
 
 // Glowing button component
-const GlowButton: React.FC<any> = ({ children, icon: Icon, variant = "primary", className = "", ...props }) => {
+const GlowButton: React.FC<any> = ({
+  children,
+  icon: Icon,
+  variant = "primary",
+  className = "",
+  darkMode = true,
+  ...props
+}) => {
   const variants: any = {
-    primary: "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white",
-    secondary: "bg-white/10 dark:bg-white/5 text-white",
-    outline: "border border-white/20 text-white",
+    primary: darkMode
+      ? "bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white"
+      : "bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 text-white",
+
+    secondary: darkMode
+      ? "bg-white/10 text-white"
+      : "bg-slate-200 text-slate-900",
+
+    outline: darkMode
+      ? "border border-white/20 text-white"
+      : "border border-slate-300 text-slate-900",
   };
 
   return (
@@ -193,11 +208,10 @@ const GlowButton: React.FC<any> = ({ children, icon: Icon, variant = "primary", 
         {Icon && <Icon size={20} />}
         {children}
       </span>
-
-      <div className="absolute inset-0 rounded-xl blur-xl opacity-0 hover:opacity-100 transition-opacity duration-300 -z-10" />
     </motion.button>
   );
 };
+
 
 export default function Portfolio() {
   const [darkMode, setDarkMode] = useState(true);
@@ -470,7 +484,7 @@ export default function Portfolio() {
                 Start Project
               </GlowButton>
 
-              <GlowButton icon={Download} variant="secondary" className="min-w-[200px]" onClick={() => window.open('/CV.pdf', '_blank')}>
+              <GlowButton icon={Download} darkMode={darkMode} variant="secondary" className="min-w-[200px]" onClick={() => window.open('/CV.pdf', '_blank')}>
                 Download CV
               </GlowButton>
             </motion.div>
@@ -552,7 +566,7 @@ export default function Portfolio() {
                   {[
                     { language: 'Ukrainian', level: 'Native', width: '100%' },
                     { language: 'Spanish', level: 'Professional', width: '85%' },
-                    { language: 'Crafted with precision in React & Next.js', level: 'Fluent', width: '70%' },
+                    { language: 'English', level: 'Fluent', width: '70%' },
                   ].map((lang, i) => (
                     <div key={i}>
                       <div className="flex justify-between mb-2">
